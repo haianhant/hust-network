@@ -81,3 +81,20 @@ lặp lại) và `bigImage.JPEG` 1.788.618 byte. Hai file này **dùng chung v�
 nặng và trùng lặp nên không đưa lên repo. Để test, dùng bất kỳ file text/ảnh
 nào >10 MB là được; file server nhận được sẽ lưu thành `recv_bigtext.txt` /
 `recv_bigImage.JPEG`.
+
+## Kiến thức học được
+
+- **Thiết kế giao thức có cấu trúc:** header 24 byte gồm `type` (4) +
+  `name_len` (4) + `data_len` (8) + `algo` (4) + `reserved` (4); tách riêng
+  gói điều khiển (login request/response, ACK) với gói dữ liệu (file text/ảnh).
+- **Mã phản hồi (response code):** login trả code 0 (OK), 1 (không tìm thấy),
+  2 (tài khoản chưa sẵn sàng), 3 (sai mật khẩu / gói tin lỗi), 4 (bị khóa);
+  client đọc code để quyết định tiếp tục hay dừng.
+- **Xác thực toàn vẹn file:** client tính SHA-256 của file trước khi gửi và
+  gửi kèm checksum; server vừa nhận vừa tính SHA-256 theo luồng (streaming
+  hash với `SHA256_Init`/`Update`/`Final`) rồi so sánh, trả ACK `OK` hoặc
+  `Checksum mismatch`.
+- **Truyền file lớn:** đọc/ghi file theo chunk 8 KB, không nạp cả file
+  (>10 MB) vào RAM; dùng `data_len` 64-bit để mô tả kích thước file.
+- **Quản lý phiên đăng nhập:** server chỉ xử lý file sau khi client đăng nhập
+  thành công; sai mật khẩu 3 lần thì khóa tài khoản và ghi lại `account.txt`.

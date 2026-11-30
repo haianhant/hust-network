@@ -66,3 +66,19 @@ client — client khác đến thì session cũ bị reset). Trình tự:
 - Gửi `bye` → `Goodbye <username>`, đăng xuất.
 
 Client đặt timeout nhận 10 s (`SO_RCVTIMEO`) và thoát khi nhập username rỗng.
+
+## Kiến thức học được
+
+- **Socket UDP:** tạo socket `SOCK_DGRAM`, `bind` cổng, gửi/nhận datagram bằng
+  `sendto()` / `recvfrom()` kèm địa chỉ người gửi; khác TCP ở chỗ không có
+  kết nối, mỗi message là một datagram độc lập.
+- **Máy trạng thái (state machine):** server theo dõi phiên theo cặp IP + port
+  của client — chưa đăng nhập thì xử lý username, rồi password, rồi mới xử lý
+  lệnh đổi mật khẩu; client khác đến thì session cũ bị reset.
+- **Xác thực & khóa tài khoản:** kiểm tra username tồn tại, tài khoản active,
+  đếm số lần sai mật khẩu và khóa tài khoản sau 3 lần sai, ghi lại `account.txt`.
+- **Băm mật khẩu SHA-256:** dùng OpenSSL (`SHA256()`) để băm mật khẩu mới thành
+  chuỗi hex 64 ký tự trước khi lưu; server chấp nhận cả mật khẩu plaintext cũ
+  và dạng hex (băm rồi so sánh) để tương thích dữ liệu mẫu.
+- **Timeout socket:** đặt `SO_RCVTIMEO` ở client để `recvfrom()` không treo
+  vô hạn khi server không trả lời.

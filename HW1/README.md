@@ -58,3 +58,18 @@ make zip      # clean rồi zip lại *.c *.txt Makefile
 ```
 
 Không cần thư viện ngoài, chỉ cần `gcc` + `make`.
+
+## Kiến thức học được
+
+- **Danh sách liên kết đơn:** định nghĩa `struct User` với con trỏ `next`,
+  thêm node vào đầu list, duyệt list để tìm kiếm, giải phóng toàn bộ list
+  bằng `freeUserList()` khi thoát chương trình.
+- **Quản lý bộ nhớ động:** cấp phát từng node bằng `malloc`, kiểm tra cấp phát
+  thất bại, `free` đúng lúc để không rò rỉ bộ nhớ.
+- **Đọc/ghi file text:** mở file bằng `fopen`, đọc từng dòng bằng `fgets`,
+  parse dòng `username:password:status:score` bằng `sscanf` với `%[^:]`,
+  ghi lại toàn bộ list bằng `fprintf` mỗi lần dữ liệu thay đổi.
+- **Thuật toán sắp xếp:** Bubble Sort sắp xếp node theo điểm tăng dần bằng cách
+  hoán đổi dữ liệu của node (không đổi con trỏ `next`).
+- **Logic nghiệp vụ:** kiểm tra trùng username khi đăng ký, khóa tài khoản sau
+  3 lần nhập sai mật khẩu, yêu cầu đăng nhập trước khi tìm kiếm.

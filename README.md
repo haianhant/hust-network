@@ -58,6 +58,25 @@ hust-network/
 └── HW8/  server.c  client.c  # TCP · select() · chat · Vernam XOR
 ```
 
+## 📚 Kiến thức học được
+
+Tóm tắt những khái niệm và kỹ năng mỗi bài tập rèn luyện — đọc theo thứ tự
+này là đi hết một lộ trình lập trình mạng cơ bản.
+
+| Bài | Kiến thức cốt lõi |
+|---|---|
+| **HW1** | Cấu trúc dữ liệu: danh sách liên kết đơn, `struct`, cấp phát/giải phóng bộ nhớ (`malloc`/`free`); đọc/ghi file text, parse chuỗi với `sscanf`; thuật toán sắp xếp nổi bọt (Bubble Sort) |
+| **HW3** | DNS: phân giải tên miền (`getaddrinfo`), tra cứu ngược (`gethostbyaddr`), chuyển đổi địa chỉ (`inet_ntop`/`inet_aton`); kiểm tra IPv4 hợp lệ; gọi REST API bằng libcurl, parse JSON bằng json-c; crawl HTML và xuất CSV |
+| **HW5** | Socket UDP: `socket`/`bind`/`sendto`/`recvfrom`, mô hình datagram không kết nối; máy trạng thái đăng nhập (username → password → đã đăng nhập); timeout nhận (`SO_RCVTIMEO`); băm mật khẩu SHA-256 bằng OpenSSL |
+| **HW6** | Socket TCP: `listen`/`accept`/`connect`, luồng byte (stream) và bài toán framing — tự định nghĩa header nhị phân, chuyển đổi byte order (`htonl`, `htonll` tự viết); `send_all`/`recv_all` để đọc đủ số byte; băm MD5; truyền file; lấy thông tin hệ thống (`uname`, `/proc/cpuinfo`, `/proc/meminfo`) |
+| **HW7** | Thiết kế giao thức có cấu trúc: header 24 byte (type/length/algo), mã phản hồi (response code); xác thực toàn vẹn file bằng checksum SHA-256 tính theo luồng (streaming hash); truyền file lớn >10 MB |
+| **HW8** | Lập trình I/O đa kênh với `select()`: theo dõi đồng thời listening socket, stdin và nhiều client; mô hình chat broadcast; mã hóa Vernam (XOR với khóa lặp) và cách minh chứng mã hóa bằng hexdump |
+
+Kiến thức nền xuyên suốt các bài: lập trình socket Berkeley, phân biệt TCP
+(luồng, có kết nối, cần framing) với UDP (datagram, không kết nối), byte order
+mạng (network byte order), và cách tổ chức chương trình client/server theo
+từng bước (bind → listen → accept → xử lý → đóng kết nối).
+
 ## 🚀 Chạy thử nhanh
 
 ```bash

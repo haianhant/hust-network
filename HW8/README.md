@@ -85,3 +85,23 @@ Lệnh dạng số:
 Dùng chung đúng bộ file test của HW7: `bigtext.txt` 11.534.334 byte và
 `bigImage.JPEG` 1.788.618 byte. Không đưa lên repo vì nặng và trùng lặp;
 để test, dùng bất kỳ file text/ảnh nào >10 MB là được.
+
+## Kiến thức học được
+
+- **I/O đa kênh với `select()`:** theo dõi đồng thời listening socket, stdin
+  và toàn bộ client socket trong một vòng lặp duy nhất; hiểu `fd_set`,
+  `FD_SET`/`FD_ISSET`/`FD_CLR` và `fdmax` — nền tảng của mô hình event loop,
+  thay cho việc tạo một thread/process cho mỗi client.
+- **Server đa client:** quản lý mảng client (tối đa `FD_SETSIZE`), thêm client
+  mới khi `accept`, dọn dẹp khi client ngắt kết nối; ngăn một tài khoản đăng
+  nhập 2 lần cùng lúc.
+- **Chat broadcast:** tin nhắn của một client được server chuyển tiếp cho mọi
+  client khác đã đăng nhập; định dạng payload gồm độ dài tên người gửi +
+  độ dài tin nhắn + nội dung.
+- **Mã hóa Vernam (XOR):** mã hóa từng byte nội dung file bằng XOR với khóa
+  lặp `20226010` (MSSV); giải mã bằng chính phép XOR đó ở server; hiểu rõ
+  XOR với khóa ngắn lặp lại chỉ mang tính minh họa, không an toàn cho dữ liệu thật.
+- **Debug mã hóa bằng hexdump:** in 16 byte đầu trước/sau XOR (dạng hex và
+  dạng bit) ở cả client và server để minh chứng quá trình mã hóa/giải mã.
+- **Client bất đồng bộ:** client cũng dùng `select()` để vừa đọc lệnh từ bàn
+  phím vừa nhận tin nhắn chat từ server mà không bị chặn ở một phía.

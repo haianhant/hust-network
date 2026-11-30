@@ -81,3 +81,24 @@ Chỉ commit `.env.example`:
 ```
 VT_API_KEY=<your key>
 ```
+
+## Kiến thức học được
+
+- **DNS:** phân giải tên miền thành IPv4 bằng `getaddrinfo()` (chỉ lấy `AF_INET`,
+  khử trùng lặp), tra cứu ngược IP thành tên miền bằng `gethostbyaddr()`,
+  chuyển đổi địa chỉ dạng chuỗi ↔ nhị phân bằng `inet_ntop()` / `inet_aton()`.
+- **Kiểm tra dữ liệu đầu vào:** tự viết hàm `is_valid_ipv4()` kiểm tra chặt
+  từng phần 0–255, không cho số 0 ở đầu; xử lý trường hợp nhập nhằng như `1.2.3`
+  để tránh `getaddrinfo()` hiểu nhầm thành địa chỉ số.
+- **HTTP client với libcurl:** khởi tạo `CURL`, đặt URL/header/timeout, hứng
+  response bằng write callback vào buffer động (`realloc`), theo redirect,
+  kiểm tra HTTP status code.
+- **REST API & JSON:** gọi VirusTotal API v3 với header `x-apikey`, parse JSON
+  trả về bằng json-c để lấy `last_analysis_stats` (harmless / suspicious /
+  malicious / undetected / timeout).
+- **Xử lý HTML & CSV:** bỏ thẻ `<script>`/`<style>`, strip tag HTML để lấy text,
+  trích `href`/`src`, nối URL tương đối thành URL tuyệt đối, khử trùng, sắp xếp
+  và ghi file CSV (kèm escape dấu phẩy và dấu nháy kép).
+- **Biến môi trường & bảo mật key:** đọc API key từ biến môi trường `VT_API_KEY`
+  (nạp từ `.env`), chương trình vẫn chạy khi không có key; `.env` nằm trong
+  `.gitignore` để không commit key thật.

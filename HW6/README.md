@@ -64,3 +64,21 @@ từng client (vòng `accept()` → xử lý đến khi client ngắt → `accep
 
 Lưu ý: `MD5()` của OpenSSL 3 đã deprecated nên khi build sẽ có cảnh báo,
 chương trình vẫn chạy bình thường.
+
+## Kiến thức học được
+
+- **Socket TCP:** `socket`/`bind`/`listen`/`accept` ở server, `connect` ở client;
+  hiểu TCP là luồng byte (stream) — dữ liệu có thể đến thành nhiều mảnh nên
+  phải đọc đủ số byte mới xử lý được.
+- **Framing — tự định nghĩa giao thức nhị phân:** header 16 byte gồm
+  `type` (4) + `name_len` (4) + `data_len` (8), rồi đến tên file và dữ liệu;
+  phân biệt 3 loại message: chuỗi (1), file text (2), file ảnh (3).
+- **Network byte order:** chuyển đổi `htonl`/`ntohl` cho số 32-bit và tự viết
+  `htonll`/`ntohll` cho số 64-bit (dựa vào endianness của máy).
+- **Truyền file tin cậy:** `send_all()`/`recv_all()` lặp đến khi đủ số byte,
+  đọc file theo chunk 4 KB, server lưu thành `recv_<tên file>`.
+- **Băm MD5:** dùng OpenSSL để tính MD5 hex của chuỗi, tách chữ cái và chữ số
+  trong chuỗi hex để in ra console server.
+- **Lấy thông tin hệ thống:** `uname()` lấy tên hệ thống/kernel/máy, đọc
+  `/proc/cpuinfo` (model name) và `/proc/meminfo` (MemTotal) để tạo `sysinfo.txt`;
+  chụp màn hình bằng `scrot` / ImageMagick `import`.
