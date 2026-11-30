@@ -15,7 +15,7 @@
 ---
 
 Bài tập môn **IT4062 — Network Programming**, trường Đại học Bách khoa Hà Nội (HUST),
-làm trong học kỳ 2025.1 (các tuần 1–8). Toàn bộ bằng **C (C99/C11)** với socket Berkeley,
+làm trong học kỳ 2025.1 (các tuần 1–12). Toàn bộ bằng **C (C99/C11)** với socket Berkeley,
 `gcc` + `make`, chạy trên Linux / WSL.
 
 | | |
@@ -28,7 +28,7 @@ làm trong học kỳ 2025.1 (các tuần 1–8). Toàn bộ bằng **C (C99/C11
 > Code giữ nguyên như lúc nộp bài — chỉ thêm README mô tả. Đọc để hiểu tư duy
 > làm bài, đừng copy nguyên xi đi nộp nhé 😉
 
-## 🗺️ Lộ trình 6 bài tập
+## 🗺️ Lộ trình 10 bài tập
 
 | # | Bài | Ngày | Nội dung chính | Điểm nhấn |
 |---|---|---|---|---|
@@ -38,6 +38,10 @@ làm trong học kỳ 2025.1 (các tuần 1–8). Toàn bộ bằng **C (C99/C11
 | 4 | [📁 HW6](HW6/) | 24/10/2025 | TCP: giao thức nhị phân tự định nghĩa, gửi chuỗi / file text / ảnh | MD5 · header 16 byte |
 | 5 | [📁 HW7](HW7/) | 31/10/2025 | TCP: đăng nhập có cấu trúc, gửi file lớn >10 MB | Checksum SHA-256 · header 24 byte |
 | 6 | [📁 HW8](HW8/) | 07/11/2025 | TCP đa client với `select()`: chat nhiều người + gửi file mã hóa | Vernam XOR, khóa = MSSV `20226010` |
+| 7 | [📁 HW9](HW9/) | 05/12/2025 | Chat TCP đa luồng (pthread), mã hóa AES-256-CBC | PBKDF2 · IV ngẫu nhiên · mã hóa lại theo người nhận |
+| 8 | [📁 HW10](HW10/) | 13/12/2025 | Chat TCP: fork mỗi client, pipe + `select()` | AES + SHA-256 hash kiểm tra toàn vẹn |
+| 9 | [📁 HW11](HW11/) | 19/12/2025 | Chat TCP: Signal-Driven I/O (`SIGIO`) | `O_ASYNC` · `MSG_PEEK` · client tự lưu file |
+| 10 | [📁 HW12](HW12/) | 16/01/2026 | Chat TCP: `select()` đơn luồng + cơ chế ACK | State machine · chống traversal · bản tổng hợp |
 
 > ⏳ Chưa có **HW2** và **HW4** trong đợt này — sẽ bổ sung sau nếu còn file.
 
@@ -55,7 +59,11 @@ hust-network/
 ├── HW5/  server.c  client.c  # UDP · SHA-256
 ├── HW6/  server.c  client.c  # TCP · giao thức nhị phân · MD5
 ├── HW7/  server.c  client.c  # TCP · login có cấu trúc · SHA-256 checksum
-└── HW8/  server.c  client.c  # TCP · select() · chat · Vernam XOR
+├── HW8/  server.c  client.c  # TCP · select() · chat · Vernam XOR
+├── HW9/  server.c  client.c  # TCP · pthread · AES-256-CBC · PBKDF2
+├── HW10/ server.c  client.c  common.h  # fork · pipe · select · AES + SHA-256
+├── HW11/ server.c  client.c  common.h  # Signal-Driven I/O (SIGIO)
+└── HW12/ server.c  client.c  # TCP · select() · ACK · state machine
 ```
 
 ## 📚 Kiến thức học được
@@ -71,6 +79,10 @@ này là đi hết một lộ trình lập trình mạng cơ bản.
 | **HW6** | Socket TCP: `listen`/`accept`/`connect`, luồng byte (stream) và bài toán framing — tự định nghĩa header nhị phân, chuyển đổi byte order (`htonl`, `htonll` tự viết); `send_all`/`recv_all` để đọc đủ số byte; băm MD5; truyền file; lấy thông tin hệ thống (`uname`, `/proc/cpuinfo`, `/proc/meminfo`) |
 | **HW7** | Thiết kế giao thức có cấu trúc: header 24 byte (type/length/algo), mã phản hồi (response code); xác thực toàn vẹn file bằng checksum SHA-256 tính theo luồng (streaming hash); truyền file lớn >10 MB |
 | **HW8** | Lập trình I/O đa kênh với `select()`: theo dõi đồng thời listening socket, stdin và nhiều client; mô hình chat broadcast; mã hóa Vernam (XOR với khóa lặp) và cách minh chứng mã hóa bằng hexdump |
+| **HW9** | Đa luồng với pthread (mỗi client một thread, mutex bảo vệ dữ liệu dùng chung); mã hóa AES-256-CBC qua OpenSSL EVP, IV ngẫu nhiên; dẫn xuất khóa PBKDF2-HMAC-SHA256; mã hóa lại theo từng người nhận |
+| **HW10** | Mô hình fork-per-client + IPC bằng pipe hai chiều; `select()` ở cả cha và con; thu hồi zombie bằng `SIGCHLD`/`waitpid`; kiểm tra toàn vẹn bằng SHA-256 hash nối trước khi mã hóa; tách code dùng chung vào `common.h` |
+| **HW11** | Signal-Driven I/O: `O_ASYNC` + `F_SETOWN` + tín hiệu `SIGIO`, vòng lặp chính chỉ `pause()`; socket non-blocking cho listen, blocking cho client; poll không chặn bằng `MSG_PEEK \| MSG_DONTWAIT` |
+| **HW12** | `select()` đơn luồng, client đánh index bằng fd (O(1)); cơ chế ACK hai chiều (gửi → broadcast/lưu file → ACK → `ACK_RECEIVED`); chống directory traversal khi lưu file; state machine ở client; `select()` đồng thời stdin + socket |
 
 Kiến thức nền xuyên suốt các bài: lập trình socket Berkeley, phân biệt TCP
 (luồng, có kết nối, cần framing) với UDP (datagram, không kết nối), byte order
@@ -119,6 +131,10 @@ HW1 và HW8 chỉ cần `build-essential`.
   1.788.618 byte, và các file `recv_*`): hai bài dùng chung đúng 1 bộ file test,
   nặng và trùng lặp. Để test gửi file >10 MB, dùng bất kỳ file text/ảnh nào
   >10 MB là được, không nhất thiết phải đúng file gốc.
+- **File media lớn của HW9–HW12** (`Image.JPEG` 1.788.618 byte, `NoteBook_Video.mp4`
+  12.534.720 byte, các file `recv_*` và `download_*`): file nhị phân / sinh ra
+  khi chạy, chỉ dùng để test gửi file — dùng bất kỳ ảnh/video nào tương đương
+  là test được, không nhất thiết phải đúng file gốc.
 - **File `text.csv` của HW3:** output crawl bị lỗi encoding (ISO-8859, lẫn ký tự
   không phải UTF-8) nên không đưa lên; `links.csv` (mẫu) vẫn giữ lại.
 
