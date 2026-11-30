@@ -1,0 +1,5 @@
+it4062:123456:1:11
+hust:hust:1:10
+soict:soictfit:1:8
+Hust:hust123:1:4
+Hedspi:hedpsi2016:0:10

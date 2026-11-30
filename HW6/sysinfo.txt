@@ -1,0 +1,7 @@
+System: Linux
+Node: haianhant
+Release: 6.6.87.2-microsoft-standard-WSL2
+Version: #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025
+Machine: x86_64
+model name	: AMD Ryzen AI 7 H 350 w/ Radeon 860M
+MemTotal:       16007360 kB

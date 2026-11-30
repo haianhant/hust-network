@@ -1,0 +1,13 @@
+# Binary đã biên dịch - build lại bằng make
+server
+client
+user_management
+resolver
+*.o
+# File .env chứa API key thật - KHÔNG commit
+.env
+# File sinh ra khi chạy (kết quả nhận được, ảnh/text test lớn)
+recv_*
+screenshot.png
+bigtext.txt
+bigImage.JPEG
