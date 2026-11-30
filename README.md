@@ -1,52 +1,93 @@
-# HUST — Network Programming (IT4062)
+# 🌐 HUST — Network Programming (IT4062)
 
-Bài tập lập trình mạng, môn **IT4062 — Network Programming**, trường Đại học Bách khoa Hà Nội (HUST).
-Code C (socket Berkeley, TCP/UDP), làm trong học kỳ 2025.1, các tuần 1–8.
+<p align="center">
+  <img src="https://img.shields.io/badge/HUST-IT4062-red?style=for-the-badge" alt="HUST IT4062">
+  <img src="https://img.shields.io/badge/Language-C-00599C?style=for-the-badge&logo=c&logoColor=white" alt="Language C">
+  <img src="https://img.shields.io/badge/Socket-TCP%20%2F%20UDP-2ea44f?style=for-the-badge" alt="TCP/UDP">
+  <img src="https://img.shields.io/badge/Build-make%20%7C%20gcc-ff9800?style=for-the-badge" alt="make gcc">
+</p>
 
-- **Tác giả:** Nguyễn Hữu Hoàng Hải Anh — MSSV **20226010**
-- **Ngôn ngữ:** C (C99/C11), `gcc`, `make`
-- **Repo:** https://github.com/haianhant/hust-network
+<p align="center">
+  <b>Bài tập lập trình mạng — từ socket đầu tiên đến server chat đa client có mã hóa.</b><br>
+  <i>From the first socket to a multi-client encrypted chat server.</i>
+</p>
 
-Repo này lưu trữ để các em khóa sau tham khảo cách tổ chức bài tập, giao thức tự định nghĩa
-và cách test. Code giữ nguyên như lúc nộp bài, chỉ thêm README mô tả.
+---
 
-## Danh sách bài tập
+Bài tập môn **IT4062 — Network Programming**, trường Đại học Bách khoa Hà Nội (HUST),
+làm trong học kỳ 2025.1 (các tuần 1–8). Toàn bộ bằng **C (C99/C11)** với socket Berkeley,
+`gcc` + `make`, chạy trên Linux / WSL.
 
-| Thư mục | Tuần / ngày | Nội dung chính |
-|---|---|---|
-| [HW1](HW1/) | HW1, 19/09/2025 | Quản lý tài khoản bằng linked list, đọc/ghi `user.txt` (chưa có mạng — bài khởi động) |
-| [HW3](HW3/) | HW3, 03/10/2025 | DNS resolver: phân giải tên miền ↔ IPv4, tra cứu ngược, kiểm tra VirusTotal, crawl link/text/video của trang web ra CSV |
-| [HW5](HW5/) | Tuần 5, 17/10/2025 | UDP server/client: đăng nhập, đổi mật khẩu, mật khẩu mới lưu dạng SHA-256 |
-| [HW6](HW6/) | Tuần 6, 24/10/2025 | TCP: giao thức nhị phân tự định nghĩa, gửi chuỗi / file text / ảnh, kiểm tra MD5 |
-| [HW7](HW7/) | Tuần 7, 31/10/2025 | TCP: đăng nhập bằng gói tin có cấu trúc, gửi file lớn (>10 MB) có checksum SHA-256 |
-| [HW8](HW8/) | Tuần 8, 07/11/2025 | TCP đa client với `select()`: chat nhiều người + gửi file mã hóa Vernam (XOR, khóa = MSSV) |
+| | |
+|---|---|
+| 👤 **Tác giả** | Nguyễn Hữu Hoàng Hải Anh — MSSV **20226010** |
+| 🏫 **Trường / môn** | HUST — IT4062 Network Programming |
+| 🧰 **Công nghệ** | C · Berkeley sockets · TCP / UDP · `select()` · OpenSSL (SHA-256 / MD5) · libcurl · json-c |
+| 🎯 **Mục đích** | Lưu trữ để các em khóa sau tham khảo cách tổ chức bài tập, giao thức tự định nghĩa và cách test |
 
-> Chưa có HW2 và HW4 trong đợt đẩy này — sẽ bổ sung sau nếu còn file.
+> Code giữ nguyên như lúc nộp bài — chỉ thêm README mô tả. Đọc để hiểu tư duy
+> làm bài, đừng copy nguyên xi đi nộp nhé 😉
 
-Mỗi thư mục có README riêng mô tả chi tiết: giao thức, định dạng gói tin, cách build/chạy,
-file dữ liệu mẫu và kết quả chạy thử.
+## 🗺️ Lộ trình 6 bài tập
 
-## Cách build chung
+| # | Bài | Ngày | Nội dung chính | Điểm nhấn |
+|---|---|---|---|---|
+| 1 | [📁 HW1](HW1/) | 19/09/2025 | Quản lý tài khoản bằng linked list, đọc/ghi `user.txt` | Bài khởi động, chưa có mạng |
+| 2 | [📁 HW3](HW3/) | 03/10/2025 | DNS resolver: tên miền ↔ IPv4, tra cứu ngược, VirusTotal, crawl web ra CSV | `getaddrinfo` · libcurl · json-c |
+| 3 | [📁 HW5](HW5/) | 17/10/2025 | UDP server/client: đăng nhập, đổi mật khẩu | Mật khẩu mới lưu dạng SHA-256 |
+| 4 | [📁 HW6](HW6/) | 24/10/2025 | TCP: giao thức nhị phân tự định nghĩa, gửi chuỗi / file text / ảnh | MD5 · header 16 byte |
+| 5 | [📁 HW7](HW7/) | 31/10/2025 | TCP: đăng nhập có cấu trúc, gửi file lớn >10 MB | Checksum SHA-256 · header 24 byte |
+| 6 | [📁 HW8](HW8/) | 07/11/2025 | TCP đa client với `select()`: chat nhiều người + gửi file mã hóa | Vernam XOR, khóa = MSSV `20226010` |
 
-```bash
-sudo apt-get install -y build-essential libssl-dev libcurl4-openssl-dev libjson-c-dev
-cd HW1   # hoặc HW3, HW5, HW6, HW7, HW8
-make
+> ⏳ Chưa có **HW2** và **HW4** trong đợt này — sẽ bổ sung sau nếu còn file.
+
+Mỗi thư mục có **README riêng** mô tả chi tiết: giao thức, định dạng gói tin,
+cách build/chạy, file dữ liệu mẫu và kết quả chạy thử.
+
+## 📂 Cấu trúc repo
+
+```
+hust-network/
+├── README.md                 # bạn đang đọc đây
+├── .gitignore
+├── HW1/  user_management.c   # linked list · user.txt
+├── HW3/  resolver.c          # DNS · VirusTotal · crawler → CSV
+├── HW5/  server.c  client.c  # UDP · SHA-256
+├── HW6/  server.c  client.c  # TCP · giao thức nhị phân · MD5
+├── HW7/  server.c  client.c  # TCP · login có cấu trúc · SHA-256 checksum
+└── HW8/  server.c  client.c  # TCP · select() · chat · Vernam XOR
 ```
 
-Từng bài cần thư viện khác nhau, xem README trong thư mục đó. HW3 cần thêm
-`libcurl4-openssl-dev` và `libjson-c-dev`; HW5–HW7 cần `libssl-dev`; HW1 và HW8
-chỉ cần `build-essential`.
-
-Chạy thử nhanh (mỗi bài một terminal):
+## 🚀 Chạy thử nhanh
 
 ```bash
-# Ví dụ HW5 (UDP), HW6/HW7/HW8 (TCP) đều theo mẫu này:
+# 1. Cài dependency
+sudo apt-get install -y build-essential libssl-dev libcurl4-openssl-dev libjson-c-dev
+
+# 2. Build một bài (ví dụ HW8)
+cd HW8 && make
+
+# 3. Chạy server ở một terminal, client ở terminal khác
 ./server 5500
 ./client 127.0.0.1 5500
 ```
 
-## Những gì KHÔNG có trong repo (và vì sao)
+Từng bài cần thư viện khác nhau — xem README trong thư mục đó.
+HW3 cần thêm `libcurl4-openssl-dev` và `libjson-c-dev`; HW5–HW7 cần `libssl-dev`;
+HW1 và HW8 chỉ cần `build-essential`.
+
+## ✨ Những gì đáng học từ repo này
+
+- **Thiết kế giao thức theo từng nấc:** từ text thuần (HW5) → header nhị phân
+  (HW6) → header + checksum (HW7) → header gọn + chat broadcast (HW8).
+- **Byte order & framing:** `htonl`/`htons`, `htonll` tự viết, `send_all`/`recv_all`
+  để đọc đủ số byte trên TCP stream.
+- **Bảo mật ở mức bài tập:** băm mật khẩu SHA-256 (HW5), checksum toàn vẹn file
+  SHA-256 (HW7), mã hóa Vernam XOR với minh chứng hexdump 16 byte đầu (HW8).
+- **Đa client:** `select()` theo dõi đồng thời listening socket, stdin và mọi
+  client (HW8) — nền tảng để hiểu event loop sau này.
+
+## 📦 Những gì KHÔNG có trong repo (và vì sao)
 
 - **File binary đã biên dịch** (`server`, `client`, `user_management`, `resolver`):
   build lại bằng `make` là được, không cần lưu binary.
@@ -62,7 +103,7 @@ Chạy thử nhanh (mỗi bài một terminal):
 - **File `text.csv` của HW3:** output crawl bị lỗi encoding (ISO-8859, lẫn ký tự
   không phải UTF-8) nên không đưa lên; `links.csv` (mẫu) vẫn giữ lại.
 
-## Lưu ý khi tham khảo
+## ⚠️ Lưu ý khi tham khảo
 
 - **Mật khẩu trong `user.txt` / `account.txt` chỉ là tài khoản mẫu của bài tập**
   (ví dụ `hust` / `hust123`), không phải mật khẩu thật. Đừng dùng lại các mật khẩu
@@ -73,3 +114,9 @@ Chạy thử nhanh (mỗi bài một terminal):
   phục vụ tuần tự từng client. Đừng dùng nguyên trạng cho hệ thống thật.
 - Trong HW1, hàm `binarySearch()` thực chất duyệt tuyến tính trên mảng đã sắp xếp,
   không phải tìm kiếm nhị phân — tên hàm giữ nguyên theo code gốc.
+
+---
+
+<p align="center">
+  <i>Học mạng thì phải tự tay viết socket — chúc các em debug vui vẻ, đừng để segfault ăn mất buổi tối. 🛠️</i>
+</p>
